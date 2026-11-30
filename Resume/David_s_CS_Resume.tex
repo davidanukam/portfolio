@@ -1,211 +1,175 @@
 \documentclass[letterpaper,10pt]{article}
 
-\usepackage{latexsym}
-\usepackage[empty]{fullpage}
-\usepackage{titlesec}
-\usepackage{marvosym}
-\usepackage[usenames,dvipsnames]{color}
-\usepackage{verbatim}
-\usepackage{enumitem}
-\usepackage[hidelinks]{hyperref}
-\usepackage{fancyhdr}
-\usepackage[english]{babel}
+% Master resume font is Computer Modern (the font in David-Anukam-CSUS-Resume.pdf).
+% Do not load times here. Tailored resumes load times from memory/resume/format.tex.
 \usepackage{tabularx}
-\usepackage{fontawesome5}
-\usepackage{multicol}
-\setlength{\multicolsep}{-3.0pt}
-\setlength{\columnsep}{-1pt}
+\usepackage[hidelinks]{hyperref}
 \input{glyphtounicode}
-\usepackage[top=1.15cm,bottom=0.95cm,left=1.2cm,right=1.2cm]{geometry}
 
+\pdfgentounicode=1
+\pagestyle{empty}
 
-\pagestyle{fancy}
-\fancyhf{} % clear all header and footer fields
-\fancyfoot{}
-\renewcommand{\headrulewidth}{0pt}
-\renewcommand{\footrulewidth}{0pt}
-
-% Adjust margins
-\addtolength{\oddsidemargin}{-0.15in}
- \addtolength{\textwidth}{0.3in}
-
-\urlstyle{same}
-
-\raggedbottom
-\raggedright
+\setlength{\hoffset}{-0.4in}
+\setlength{\voffset}{-0.55in}
+\setlength{\oddsidemargin}{0in}
+\setlength{\evensidemargin}{0in}
+\setlength{\topmargin}{0in}
+\setlength{\headheight}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\footskip}{0pt}
+\setlength{\textwidth}{7.3in}
+\setlength{\textheight}{10.45in}
+\setlength{\parindent}{0pt}
 \setlength{\tabcolsep}{0in}
 
-% Sections formatting
-\titleformat{\section}{
-  \vspace{-2pt}\scshape\raggedright\large\bfseries
-}{}{0em}{}[\color{black}\titlerule \vspace{-3pt}]
+\urlstyle{same}
+\raggedbottom
+\raggedright
 
-% Ensure that generate pdf is machine readable/ATS parsable
-\pdfgentounicode=1
-
-%-------------------------
-% Custom commands
-\newcommand{\resumeItem}[1]{
-  \item\small{
-    {#1 \vspace{0pt}}
-  }
+\newcommand{\resumesection}[1]{%
+  \vspace{1pt}%
+  {\large\bfseries #1}\\[-4pt]%
+  \noindent\rule{\textwidth}{0.6pt}\\[0pt]%
 }
 
-\newcommand{\classesList}[4]{
-    \item\small{
-        {#1 #2 #3 #4 \vspace{-2pt}}
-  }
+\newenvironment{resumeItems}{%
+  \begin{itemize}
+    \setlength{\itemsep}{0pt}
+    \setlength{\parsep}{0pt}
+    \setlength{\topsep}{0pt}
+    \setlength{\partopsep}{0pt}
+    \setlength{\leftmargin}{16pt}
+    \setlength{\labelwidth}{8pt}
+    \setlength{\labelsep}{6pt}
+}{%
+  \end{itemize}
 }
 
-\newcommand{\resumeSubheading}[4]{
-  \vspace{-1pt}\item
-    \begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
-      \textbf{#1} & \textbf{\small #2} \\
-      \textit{\small#3} & \textit{\small #4} \\
-    \end{tabular*}\vspace{1.5pt}
+\newcommand{\resumeItem}[1]{\item {\fontsize{9}{10}\selectfont #1}}
+
+\newcommand{\roleblock}[4]{%
+  \vspace{0pt}%
+  \noindent
+  \begin{tabular*}{\textwidth}[t]{l@{\extracolsep{\fill}}r}
+    \textbf{\underline{#1}} & \textbf{\small #2} \\
+    {\small #3} & \textit{\small #4} \\
+  \end{tabular*}\vspace{-2pt}%
 }
 
-\newcommand{\resumeSubSubheading}[2]{
-    \item
-    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
-      \textit{\small#1} & \textit{\small #2} \\
-    \end{tabular*}\vspace{-7pt}
+\newcommand{\projectblock}[3]{%
+  \vspace{1pt}%
+  \noindent
+  {\small \textbf{\underline{#1}} $|$ #2 $|$ \textit{#3}}\\[-3pt]%
 }
-
-\newcommand{\resumeProjectHeading}[2]{
-    \item
-    \begin{tabular*}{1.001\textwidth}{l@{\extracolsep{\fill}}r}
-      \small#1 & \textbf{\small #2}\\
-    \end{tabular*}\vspace{0.5pt}
-}
-
-\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
-
-\renewcommand\labelitemi{$\vcenter{\hbox{\tiny$\bullet$}}$}
-\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
-\setlist[itemize]{itemsep=0.4pt, parsep=0pt, topsep=0.3pt, partopsep=0pt}
-
-\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.0in, label={}, itemsep=2pt, parsep=0pt, topsep=0pt, partopsep=0pt]}
-\newcommand{\resumeSubHeadingListEnd}{\end{itemize}\vspace{0pt}}
-\newcommand{\resumeItemListStart}{\begin{itemize}[itemsep=0.6pt, parsep=0pt, topsep=0.4pt, partopsep=0pt]}
-\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-1pt}}
-
-
 
 \begin{document}
-\renewcommand{\normalsize}{\fontsize{10}{11.15}\selectfont}
-\renewcommand{\small}{\fontsize{9}{10.3}\selectfont}
-\normalsize
-\enlargethispage{28pt}
+\fontsize{10}{10.4}\selectfont
 
-%----------HEADING----------
 \begin{center}
-    {\Large \scshape David Anukam} \\[2mm]
-    \footnotesize \raisebox{-0.1\height}
-    \faPhone\ \underline{(226) 998-2576} ~
-    {\faEnvelope\  \underline{davidanukam72@gmail.com}} ~
-    {\faLinkedin\ \underline{\href{https://www.linkedin.com/in/david-anukam/}{linkedin.com/in/david-anukam}}} \\ ~
-    {\faGithub\ \underline{\href{https://github.com/davidanukam}{github.com/davidanukam}}} ~
-    {\faBriefcase\ \underline{\href{https://davidanukam.vercel.app/}{portfolio-davidanukam}}}
-    \vspace{-8pt}
+  {\LARGE\bfseries David Anukam}\\[2pt]
+  {\small
+    London, Ontario
+    $|$ \underline{(226) 998-2576}
+    $|$ \underline{\href{mailto:davidanukam72@gmail.com}{davidanukam72@gmail.com}}
+    $|$ \underline{\href{mailto:danukam2@uwo.ca}{danukam2@uwo.ca}}\\[2pt]
+    \underline{\href{https://www.linkedin.com/in/david-anukam/}{linkedin.com/in/david-anukam}}
+    $|$ \underline{\href{https://github.com/davidanukam}{github.com/davidanukam}}
+    $|$ \underline{\href{https://davidanukam.vercel.app/}{davidanukam.vercel.app}}
+  }
 \end{center}
 
- %-----------EDUCATION-----------
-\section{Education}
-  \resumeSubHeadingListStart
-    \resumeSubheading
-      {University of Western Ontario}{Expected Graduation: April 2028}
-      {Bachelor of Computer Science | Minor in Software Engineering
-      }{London, Ontario}
-  \resumeSubHeadingListEnd
-    \resumeItemListStart
-        \resumeItem {Earned \textbf{Dean's Honours List} standing at a \textbf{3.78 GPA} in Computer Science with a Software Engineering minor}
-        \resumeItem {Built CS foundations through Data Structures \& Algorithms, Software Engineering, Computer Architecture, Operating Systems, and Discrete Structures}
-    \resumeItemListEnd
-    \vspace{-8pt}
-%-----------Experience---------------
-\section{Work Experience}
-    \resumeSubHeadingListStart
-            \resumeSubheading{Western Computer Science Undergraduate Society}{Oct 2025 -- Apr 2026}{Back End Developer $|$ \emph{\href{https://www.jobless.live/}{Website}} $|$ \emph{\href{https://github.com/Western-CSUS-2025-2026/CSUS-Project-25-26}{Source Code}}}{London, Ontario}
-            \\[1mm]
-                \resumeItemListStart
-                    \resumeItem{Shipped a production \textbf{REST API} for \textbf{jobless.live} by modeling \textbf{10+} entities with \textbf{FastAPI}, \textbf{SQLAlchemy}, \textbf{PostgreSQL 15}, \textbf{Alembic} migrations, and \textbf{Pydantic v2}}
-                    \resumeItem{Hardened stateless sessions through \textbf{JWT} refresh tokens, \textbf{CSRF} protection, \textbf{PBKDF2-SHA256} hashing, rate limiting, and SMTP throttling}
-                    \resumeItem{Automated interview scoring and \textbf{LLM} feedback by integrating \textbf{TwelveLabs} over async webhooks, verified with \textbf{HMAC-SHA256} and \textbf{RSA/X.509}}
-                    \resumeItem{Cut release toil by containerizing with \textbf{Docker} and running \textbf{GitHub Actions} lint gates, \textbf{GHCR} image pushes, and self-hosted deploys}
-                \resumeItemListEnd
- \vspace{2pt}
-            \resumeSubheading{IALA - Igbo Association of London and Area}{Jul 2025 -- Aug 2025}{Full Stack Intern $|$ \emph{\href{https://igbolondon.ca/}{Website}} $|$ \emph{\href{https://github.com/igbolondon/iala}{Source Code}}}{London, Ontario}
-            \\[1mm]
-                \resumeItemListStart
-                    \resumeItem{Launched a \textbf{fully responsive} community website for \textbf{igbolondon.ca} using \textbf{Next.js} and \textbf{TailwindCSS}}
-                    \resumeItem{Enabled events, giving, and member access through a dynamic calendar with \textbf{RSVP}, a \textbf{user portal}, \textbf{Stripe/PayPal} donations, newsletter, gallery, and blog}
-                    \resumeItem{Delivered on schedule by working with \textbf{stakeholders} to lock requirements and ship within scope}
-                    \resumeItemListEnd
- \vspace{2pt}
-            \resumeSubheading{Western Engineering Outreach}{Jul 2025 -- Aug 2025}{Senior Instructor}{London, Ontario}
-            \\[1mm]
-                \resumeItemListStart
-                    \resumeItem{Taught \textbf{1000+} students as a homeroom instructor through daily hands-on \textbf{STEM} sessions}
-                    \resumeItem{Kept \textbf{5+} daily lessons on target by designing \textbf{STEM} plans aligned to learning objectives}
-                    \resumeItem{Held an engaging classroom by managing group dynamics and prompting \textbf{critical thinking}}
-                    \resumeItemListEnd
-    \resumeSubHeadingListEnd
-    \vspace{-6pt}
+\resumesection{EDUCATION}
+\noindent
+\begin{tabular*}{\textwidth}[t]{l@{\extracolsep{\fill}}r}
+  \textbf{Honours Specialization in Computer Science, Minor in Software Engineering} & \textbf{April 2028} \\
+  \textit{University of Western Ontario} & \textit{London, ON} \\
+\end{tabular*}
+\vspace{1pt}
+{\small
+\textbf{GPA:} 3.78/4.0 $|$ Dean's Honour List\\[1pt]
+\textbf{Program:} Western Science Co-op / Internship Program (2026/2027)\\[1pt]
+\textbf{Clubs:} WEBots (Western Engineering RoBOTicS Design Team), CSUS (Western Computer Science Undergraduate Society)
+}
 
-%-----------PROJECTS-----------
-\section{Projects}
-    \resumeSubHeadingListStart
-     \resumeProjectHeading
-            {\textbf{{SubTrack}} $|$ \emph{\href{https://subtrackers.vercel.app/}{Website}{ $|$ }\href{https://github.com/davidanukam/subtrack}{Source Code}}}{Next.js $|$ Supabase $|$ Zod $|$ Chrome Extension}
-            \\[1mm]
-          \resumeItemListStart
-            \resumeItem{Shipped a multi-workspace subscription tracker (web + Chrome extension) with \textbf{Next.js}, \textbf{Supabase Auth}, team invites, and \textbf{Zod}-validated APIs}
-            \resumeItem{Linked the extension to accounts through \textbf{SHA-256} one-time pairing codes (5-min TTL) and a one-shot token-exchange RPC}
-            \resumeItem{Logged \textbf{Stripe/PayPal} checkouts into workspaces by detecting on-page billing details through a bearer-token API}
-          \resumeItemListEnd
- \vspace{2pt}
- \resumeProjectHeading
-{\textbf{{Western Wingman}} $|$ \emph{\href{https://western-wingman.vercel.app/}{Website}{ $|$ }\href{https://github.com/davidanukam/western-wingman}{Source Code}}}{Gemini AI $|$ Roboflow $|$ YOLO $|$ Next.js}
-\\[1mm]
-\resumeItemListStart
-\resumeItem{Counted campus goose flocks and scored nesting/aggression risk from photos using \textbf{Roboflow YOLO} and \textbf{Google Gemini}}
-\resumeItem{Kept a live safety map accurate after hashed, expiring email approvals using \textbf{MapLibre GL} heatmaps and \textbf{Supabase Realtime}}
-\resumeItemListEnd
- \vspace{2pt}
-    \resumeProjectHeading
-            {\textbf{{CSNotes}} $|$ \emph{\href{https://github.com/davidanukam/CSNotes}{Source Code}}}{Next.js $|$ TypeScript $|$ Markdown $|$ KaTeX}
-            \\[1mm]
-          \resumeItemListStart
-            \resumeItem{Turned a git-backed Obsidian vault into a Western CS notes catalog using \textbf{Next.js} filesystem routing, \textbf{KaTeX}, and GitHub-flavored \textbf{Markdown}}
-            \resumeItem{Made notes contribution-ready through GitHub issue/PR templates, asset-copy builds, and Markdown path rewrites}
-          \resumeItemListEnd
-
-\resumeSubHeadingListEnd
 \vspace{2pt}
-%-----------LEADERSHIP-----------
-\section{Leadership}
-    \resumeSubHeadingListStart
-                   \resumeProjectHeading
-            {\textbf{{Duzzenn}} $|$\emph{{\href{https://www.youtube.com/@Duzzenn}{ YouTube $|$}\href{https://www.instagram.com/david_anukam/}{ Instagram}}}}{Mar 2021 -- Present}
-            \\[1mm]
-          \resumeItemListStart
-            \resumeItem{Reached \textbf{900+} developers and \textbf{50,000+} impressions by publishing educational coding content on YouTube and Instagram}
-            \resumeItem{Broke down systems programming and automation through a \textbf{C++} sand sim (\textbf{10K} views) and a \textbf{Python OpenCV/OCR} typing bot (\textbf{5K} views)}
-            \resumeItem{Hosted backend and LeetCode study streams (up to 9 hours) plus CS explainers and a Western \textbf{2212} Type Hero walkthrough}
-          \resumeItemListEnd
-          \resumeSubHeadingListEnd
- \vspace{2pt}
-  %-----------PROGRAMMING SKILLS-----------
-\section{Technical Skills}
- \begin{itemize}[leftmargin=0.15in, label={}, itemsep=1pt, parsep=0pt, topsep=1pt]
-    \small{\item{
-     \textbf{Languages}{: Python, Java, C, C++, Go, Rust, SQL, PHP, HTML5, CSS, JavaScript, TypeScript} \\[0.6mm]
-     \textbf{Developer Tools}{: Git, GitHub, GitHub Actions, Docker, PostgreSQL, Supabase, Alembic, Vercel, Linux, VS Code} \\[0.6mm]
-     \textbf{Libraries/Frameworks}{: FastAPI, SQLAlchemy, Pydantic, Next.js, React, Zod, WebSockets, JWT, Tailwind, PyTorch, TensorFlow}
-    }}
- \end{itemize}
+\resumesection{EXPERIENCE}
+\roleblock
+  {Computer Vision Lead}
+  {Sep 2026 -- Present}
+  {JOSH Software}
+  {London, ON}
+\begin{resumeItems}
+  \resumeItem{Led \textbf{3} developers to a steady \textbf{10 Hz} feed from \textbf{15--30 Hz} cameras across \textbf{6} interfaces, by locking one detection record first}
+  \resumeItem{Held one track id for about \textbf{2 seconds} through blur, at about \textbf{70\%} mAP@0.5 on \textbf{200} images, by fine-tuning \textbf{YOLO26n} with \textbf{ByteTrack}}
+  \resumeItem{Accepted about \textbf{30} grasp episodes into \textbf{LeRobot} by validating \textbf{ROS 2} bags for dropped frames and missing transforms}
+\end{resumeItems}
 
+\roleblock
+  {Back End Developer}
+  {Oct 2025 -- Apr 2026}
+  {Western Computer Science Undergraduate Society $|$ \href{https://www.jobless.live/}{Website} $|$ \href{https://github.com/Western-CSUS-2025-2026/CSUS-Project-25-26}{Source}}
+  {London, ON}
+\begin{resumeItems}
+  \resumeItem{Shipped the production \textbf{REST API} for \textbf{jobless.live}, covering \textbf{10+} entities, by building it in \textbf{Python}/\textbf{FastAPI} with \textbf{SQLAlchemy}, \textbf{SQL} on \textbf{PostgreSQL 15}, \textbf{Alembic}, and \textbf{Pydantic v2}}
+  \resumeItem{Hardened stateless sessions by adding \textbf{JWT} refresh tokens, \textbf{CSRF} protection, \textbf{PBKDF2-SHA256} hashing, rate limits, and \textbf{HMAC-SHA256} checks on \textbf{TwelveLabs} scoring webhooks}
+  \resumeItem{Shipped the same \textbf{Docker} image to a self-hosted \textbf{Linux} host by running \textbf{GitHub Actions} lint gates and \textbf{GHCR} pushes}
+\end{resumeItems}
 
+\roleblock
+  {Full Stack Intern}
+  {Jul 2025 -- Aug 2025}
+  {IALA -- Igbo Association of London and Area $|$ \href{https://igbolondon.ca/}{Website} $|$ \href{https://github.com/igbolondon/iala}{Source}}
+  {London, ON}
+\begin{resumeItems}
+  \resumeItem{Launched \textbf{igbolondon.ca} with RSVP, a member portal, newsletter, gallery, and blog in \textbf{TypeScript}/\textbf{Next.js}}
+  \resumeItem{Enabled online donations on that site by wiring \textbf{Stripe} and \textbf{PayPal} checkout next to the RSVP records}
+\end{resumeItems}
+
+\resumesection{PROJECTS}
+\projectblock
+  {\href{https://subtrackers.vercel.app/}{SubTrack}}
+  {\href{https://chromewebstore.google.com/detail/subtrack/ijegedoompcekilpbacnceiejpblafhb}{Chrome Web Store}}
+  {Next.js, TypeScript, PostgreSQL}
+\begin{resumeItems}
+  \resumeItem{Shipped a multi-workspace tracker on the \textbf{Chrome Web Store} (web + extension) by building \textbf{Next.js}, \textbf{Supabase Auth}, team invites, and \textbf{Zod}-validated APIs on \textbf{PostgreSQL}}
+  \resumeItem{Limited pairing codes to a \textbf{5-min} TTL without storing card numbers by using \textbf{SHA-256} one-time codes, a one-shot token-exchange RPC, and bearer-token \textbf{Stripe/PayPal} ingest}
+\end{resumeItems}
+
+\projectblock
+  {\href{https://western-wingman.vercel.app/}{Western Wingman}}
+  {\href{https://github.com/davidanukam/western-wingman}{Source}}
+  {Next.js, TypeScript, PostgreSQL}
+\begin{resumeItems}
+  \resumeItem{Shipped a live Western campus goose-risk heatmap after a \textbf{5-month} build by running \textbf{Roboflow YOLO} flock counts and \textbf{Gemini} nesting/charging scores into \textbf{Next.js}, \textbf{MapLibre}, and \textbf{Supabase Realtime}}
+  \resumeItem{Kept pending photos off the public map until an approver published them by linking reports through \textbf{SHA-256} hashed email tokens with a \textbf{7-day} TTL and \textbf{Resend} links}
+\end{resumeItems}
+
+\projectblock
+  {\href{https://cs-notes-uwo.vercel.app}{CSNotes}}
+  {\href{https://github.com/davidanukam/CSNotes}{Source}}
+  {Next.js, TypeScript, Markdown}
+\begin{resumeItems}
+  \resumeItem{Published a Western CS notes catalog covering \textbf{6} courses (\textbf{30} notes) by turning a git-backed \textbf{Obsidian} vault into \textbf{Next.js} filesystem routes with \textbf{KaTeX} and GitHub-flavored \textbf{Markdown}}
+  \resumeItem{Made the vault contribution-ready by adding GitHub issue/PR templates, asset-copy builds, and Markdown path rewrites}
+\end{resumeItems}
+
+\resumesection{LEADERSHIP}
+\noindent
+\begin{tabular*}{\textwidth}[t]{l@{\extracolsep{\fill}}r}
+  \textbf{YouTube Channel: \href{https://www.youtube.com/@Duzzenn}{Duzzenn}} & \textbf{\small Mar 2021 -- Present} \\
+\end{tabular*}\vspace{-2pt}
+\begin{resumeItems}
+  \resumeItem{Reached \textbf{900+} developers and \textbf{50,000+} impressions by publishing educational coding content on YouTube and Instagram}
+  \resumeItem{Broke down a C++ sand sim (\textbf{10K} views) and a Python OpenCV/OCR typing bot (\textbf{5K} views)}
+  \resumeItem{Hosted backend and LeetCode study streams (up to \textbf{9 hours}) and a Western 2212 Type Hero walkthrough}
+\end{resumeItems}
+
+\resumesection{SKILLS}
+{\small
+\textbf{Languages:} Python, C++, SQL, TypeScript, JavaScript, Go, Rust, PHP\\[0.8pt]
+\textbf{Frameworks:} FastAPI, SQLAlchemy, Pydantic, Next.js, React\\[0.8pt]
+\textbf{Tools:} Git, PostgreSQL, Docker, GitHub Actions, Linux, ROS 2, YOLO\\[0.8pt]
+\textbf{Concepts:} Computer Vision, REST APIs, Data Structures, Algorithms
+}
 
 \end{document}

@@ -9,11 +9,32 @@ import PhoneIcon from "@mui/icons-material/Phone";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import MenuIcon from "@mui/icons-material/Menu";
 import CloseIcon from "@mui/icons-material/Close";
+import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import { ThemeToggle } from "./components/ThemeToggle";
 
 const NAV_ITEMS = ["About Me", "Experience", "Projects", "Other"];
 
+const PREVIEW_COUNT = 3;
+
 const EXPERIENCE = [
+    {
+        company: "WEBots",
+        role: "Computer Vision Lead",
+        project: "Led 3+ developers across 6 modules on a laptop YOLO26n stream for JOSH, WEBots' open-source humanoid, by defining one detection record and a 10 Hz emit cap. Prepared 18,455 train images and 1,311 val images for a 244-class fine-tune from a 9 GB EgoObjects prefix, and tagged 2,026 classes the robot must name.",
+        tags: ["Object Detection", "YOLO", "Computer Vision"],
+        image: "/ExperienceImages/WEBotsImage.jpg",
+        dates: "Sep 2026 - Present",
+        href: "https://webots.org/",
+    },
+        {
+        company: "CS-Notes",
+        role: "Chief Technology Officer",
+        project: "Creating and hosting CS-Notes, where Western University students search computer science course notes by year and topic.",
+        tags: ["Next.js", "TypeScript", "Markdown", "KaTeX"],
+        image: "/ProjectImages/CSNotesSite.png",
+        dates: "Mar 2026 - Present",
+        href: "https://cs-notes-uwo.vercel.app/",
+    },
     {
         company: "Western University",
         role: "Senior Instructor",
@@ -36,15 +57,6 @@ const EXPERIENCE = [
         href: "https://www.jobless.live/",
     },
     {
-        company: "MusTang",
-        role: "Chief Technology Officer",
-        project: "Aiding Western University students by creating and hosting a platform for them to access all kinds of study material",
-        tags: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS"],
-        image: "/ExperienceImages/MustangImage.png",
-        dates: "Sep 2025 - Apr 2026",
-        href: "https://github.com/davidanukam/mustang",
-    },
-    {
         company: "IALA: Igbo Association of London and Area",
         role: "Full Stack Intern",
         project: "Community website with event calendar, donations, and member portal",
@@ -52,24 +64,6 @@ const EXPERIENCE = [
         image: "/ExperienceImages/IALAImage.png",
         dates: "Jul 2025 - Sep 2025",
         href: "https://igbolondon.ca/",
-    },
-    {
-        company: "Western University",
-        role: "Junior Instructor",
-        project: "Classroom STEM instruction, lesson delivery, and student support",
-        tags: ["STEM", "Education", "Critical Thinking"],
-        image: "/ExperienceImages/JuniorInstructorImage.png",
-        dates: "Sep 2023 - Aug 2024",
-        href: "https://www.uwo.ca/index.html",
-    },
-    {
-        company: "TechAlley Computers",
-        role: "Junior Developer Co-op",
-        project: "Website maintenance, SMS API integration, and automation scripts",
-        tags: ["Python", "PHP", "OpenSCAD", "APIs"],
-        image: "/ExperienceImages/TechAlleyImage.jpeg",
-        dates: "Jul 2023 - Aug 2023",
-        href: "https://www.facebook.com/techalleyISP/",
     },
 ];
 
@@ -82,6 +76,13 @@ const PROJECTS = [
         href: "https://western-wingman.vercel.app/",
     },
     {
+        name: "SubTrack",
+        desc: "A subscription tracker with a dashboard for spending, categories, and renewal reminders, plus a Chrome extension that saves a plan from a checkout page. Personal and team workspaces share one set of totals, converted into a base currency from USD, EUR, and GBP.",
+        tags: ["Next.js", "Supabase", "Chrome Extension"],
+        image: "/ProjectImages/SubTrackImage.jpg",
+        href: "https://subtrackers.vercel.app/",
+    },
+    {
         name: "Pomo Fomo",
         desc: "A calm, native Windows Pomodoro timer built with Tauri and Rust. Live tray countdown, global hotkeys, savable presets, and privacy-first focus analytics with local session history.",
         tags: ["Tauri", "Rust", "TypeScript", "Vite"],
@@ -89,18 +90,11 @@ const PROJECTS = [
         href: "https://github.com/davidanukam/pomofomo",
     },
     {
-        name: "MusTang",
-        desc: "A Next.js study platform for Western University students to browse programs and courses, organize unit notes, and search resources—built with Supabase auth and a contributor upload flow for community-submitted materials.",
-        tags: ["Next.js", "TypeScript", "Supabase", "Tailwind CSS"],
-        image: "/ProjectImages/MustangImage.png",
-        href: "https://github.com/davidanukam/mustang",
-    },
-    {
-        name: "Computer Science Community Notes",
-        desc: "A repository of notes to help students ace Computer Science courses at Western University.",
-        tags: ["Python", "Markdown", "Education"],
-        image: "/ProjectImages/CSNotesImage.png",
-        href: "https://github.com/davidanukam/CSNotes",
+        name: "CS-Notes",
+        desc: "Searchable computer science notes for Western University, organized by year. Course pages such as Discrete Structures render Markdown, math, and code for topics like proofs, sets, induction, and graphs.",
+        tags: ["Next.js", "TypeScript", "Markdown", "KaTeX"],
+        image: "/ProjectImages/CSNotesSite.png",
+        href: "https://cs-notes-uwo.vercel.app/",
     },
     {
         name: "Rubiks Cube 2D Simulation",
@@ -122,13 +116,6 @@ const PROJECTS = [
         tags: ["Python", "Pygame", "Simulation"],
         image: "/ProjectImages/SandSimulationImage.png",
         href: "https://github.com/davidanukam/sand-simulation",
-    },
-    {
-        name: "LeetCode Submissions",
-        desc: "A collection of my LeetCode problem submissions and solutions.",
-        tags: ["Python", "Algorithms", "Data Structures"],
-        image: "/ProjectImages/LeetcodeSubmissionsImage.png",
-        href: "https://github.com/davidanukam/neetcode-submissions",
     },
 ];
 
@@ -182,6 +169,28 @@ function Tag({ label }: { label: string }) {
     return <span className="tag">{label}</span>;
 }
 
+function ViewMoreButton({
+    expanded,
+    onClick,
+}: {
+    expanded: boolean;
+    onClick: () => void;
+}) {
+    return (
+        <div className="view-more-wrap">
+            <button
+                type="button"
+                className={`view-more-btn${expanded ? " view-more-btn--open" : ""}`}
+                onClick={onClick}
+                aria-expanded={expanded}
+            >
+                <KeyboardArrowDownIcon className="view-more-chevron" />
+                {expanded ? "View Less" : "View More"}
+            </button>
+        </div>
+    );
+}
+
 function CardOpenLink({ href }: { href: string }) {
     return (
         <a
@@ -209,10 +218,12 @@ function CardImageButton({
     src,
     alt,
     onClick,
+    objectPosition,
 }: {
     src: string;
     alt: string;
     onClick: () => void;
+    objectPosition?: string;
 }) {
     return (
         <button
@@ -224,8 +235,44 @@ function CardImageButton({
             }}
             aria-label={`View ${alt} screenshot`}
         >
-            <img src={src} alt={alt} />
+            <img src={src} alt={alt} style={objectPosition ? { objectPosition } : undefined} />
         </button>
+    );
+}
+
+function LinkedThumbnail({
+    src,
+    alt,
+    href,
+    linkLabel,
+    onImageClick,
+    objectPosition,
+}: {
+    src: string;
+    alt: string;
+    href: string;
+    linkLabel: string;
+    onImageClick: (src: string, alt: string) => void;
+    objectPosition?: string;
+}) {
+    return (
+        <div className="card-thumbnail-with-link">
+            <CardImageButton
+                src={src}
+                alt={alt}
+                onClick={() => onImageClick(src, alt)}
+                objectPosition={objectPosition}
+            />
+            <a
+                href={href}
+                target="_blank"
+                rel="noreferrer"
+                className="card-thumbnail-open"
+                aria-label={linkLabel}
+            >
+                <OpenInNewIcon style={{ fontSize: 15 }} />
+            </a>
+        </div>
     );
 }
 
@@ -393,6 +440,8 @@ export default function Home() {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const [isMobile, setIsMobile] = useState(false);
     const [projectSort, setProjectSort] = useState<ProjectSort>("default");
+    const [showAllExperience, setShowAllExperience] = useState(false);
+    const [showAllProjects, setShowAllProjects] = useState(false);
     const [previewImage, setPreviewImage] = useState<{ src: string; alt: string } | null>(null);
     const menuRef = useRef<HTMLDivElement>(null);
 
@@ -400,6 +449,12 @@ export default function Home() {
         () => sortProjects(PROJECTS, projectSort),
         [projectSort]
     );
+    const visibleExperience = showAllExperience
+        ? EXPERIENCE
+        : EXPERIENCE.slice(0, PREVIEW_COUNT);
+    const visibleProjects = showAllProjects
+        ? sortedProjects
+        : sortedProjects.slice(0, PREVIEW_COUNT);
 
     useEffect(() => {
         const checkMobile = () => setIsMobile(window.innerWidth < 768);
@@ -625,12 +680,12 @@ export default function Home() {
                                 <strong style={{ color: "var(--text-primary)" }}>FastAPI</strong> and{" "}
                                 <strong style={{ color: "var(--text-primary)" }}>PostgreSQL</strong>, and AI/ML integration using{" "}
                                 <strong style={{ color: "var(--text-primary)" }}>PyTorch</strong> and{" "}
-                                <strong style={{ color: "var(--text-primary)" }}>TensorFlow</strong>. I'm also a Simulation Engineer In-Training with a passion for building interactive simulations and developer tools.
+                                <strong style={{ color: "var(--text-primary)" }}>TensorFlow</strong>. I'm also focused on DevOps and system design, including how services are deployed and how the parts of a system should fit together.
                             </p>
                             <p>
                                 Beyond code, I've instructed 1000+ students in STEM through Western Engineering Outreach, served as a Back End Developer on the Projects Team at{" "}
                                 <strong style={{ color: "var(--text-primary)" }}>Western CSUS</strong>, and lead development at{" "}
-                                <strong style={{ color: "var(--text-primary)" }}>MusTang</strong>. I also run a{" "}
+                                <strong style={{ color: "var(--text-primary)" }}>CS-Notes</strong>. I also run a{" "}
                                 <strong style={{ color: "var(--accent)", textDecoration: "underline" }}><a href="https://www.youtube.com/@Duzzenn" target="_blank" rel="noreferrer">YouTube channel</a></strong> where I share coding projects, CS tutorials, and study streams with a growing community of developers.
                             </p>
                         </div>
@@ -647,7 +702,7 @@ export default function Home() {
                             <NumberedBadge num={3} label="Experience" />
                         </div>
                         <div className="card-group">
-                            {EXPERIENCE.map((exp) => (
+                            {visibleExperience.map((exp) => (
                                 <ExperienceCard
                                     key={`${exp.company}-${exp.role}`}
                                     exp={exp}
@@ -655,6 +710,12 @@ export default function Home() {
                                 />
                             ))}
                         </div>
+                        {EXPERIENCE.length > PREVIEW_COUNT && (
+                            <ViewMoreButton
+                                expanded={showAllExperience}
+                                onClick={() => setShowAllExperience((open) => !open)}
+                            />
+                        )}
                     </section>
 
                     {/* Projects */}
@@ -683,7 +744,7 @@ export default function Home() {
                             </div>
                         </div>
                         <div className="card-group">
-                            {sortedProjects.map((proj) => (
+                            {visibleProjects.map((proj) => (
                                 <div key={proj.name} className="section-card project-card">
                                     <CardTitleRow
                                         title={proj.name}
@@ -703,6 +764,12 @@ export default function Home() {
                                 </div>
                             ))}
                         </div>
+                        {sortedProjects.length > PREVIEW_COUNT && (
+                            <ViewMoreButton
+                                expanded={showAllProjects}
+                                onClick={() => setShowAllProjects((open) => !open)}
+                            />
+                        )}
                     </section>
 
                     {/* Other */}
@@ -732,15 +799,27 @@ export default function Home() {
                                 />
                                 <div>
                                     <p style={{ fontWeight: 700, fontSize: "18px", color: "var(--accent)", marginBottom: "2px" }}>@Duzzenn</p>
-                                    <p style={{ color: "var(--text-muted)", fontSize: "12px" }}>CS + SWE @ UWO | Simulation Dev | AI/ML Enthusiast</p>
+                                    <p style={{ color: "var(--text-muted)", fontSize: "12px" }}>CS + SWE @ UWO | Backend/AI Engineer | YouTuber</p>
                                 </div>
                             </div>
-                            <p style={{ color: "var(--text-secondary)", fontSize: "13px", lineHeight: 1.7, marginBottom: "14px" }}>
-                                My YouTube channel where I share educational coding content for developers — from Python automation projects and game development showcases like Type Hero, to bite-sized Computer Science tutorials and Study With Me live streams. Join 900+ developers learning alongside me.
-                            </p>
-                            <a href="https://www.youtube.com/@Duzzenn" target="_blank" rel="noreferrer" className="resume-btn" style={{ fontSize: "11px" }}>
-                                Visit Channel <OpenInNewIcon style={{ fontSize: 14 }} />
-                            </a>
+                            <div className="card-media-body" style={{ alignItems: "start" }}>
+                                <div>
+                                    <p style={{ color: "var(--text-secondary)", fontSize: "13px", lineHeight: 1.7, marginBottom: "14px" }}>
+                                        My YouTube channel where I share educational coding content for developers — from Python automation projects and game development showcases like Type Hero, to bite-sized Computer Science tutorials and Study With Me live streams. Join 900+ developers learning alongside me.
+                                    </p>
+                                    <a href="https://www.youtube.com/@Duzzenn" target="_blank" rel="noreferrer" className="resume-btn" style={{ fontSize: "11px" }}>
+                                        Visit Channel <OpenInNewIcon style={{ fontSize: 14 }} />
+                                    </a>
+                                </div>
+                                <LinkedThumbnail
+                                    src="/OtherImages/SandSimCpp.jpg"
+                                    alt="Simulating Sand in C++"
+                                    href="https://www.youtube.com/watch?v=3Fi7sYB8RvU&t=375s"
+                                    linkLabel="Open Simulating Sand in C++"
+                                    objectPosition="center top"
+                                    onImageClick={(src, alt) => setPreviewImage({ src, alt })}
+                                />
+                            </div>
                         </div>
                     </section>
 

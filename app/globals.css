@@ -288,6 +288,38 @@ body {
   border-radius: 8px;
 }
 
+.card-thumbnail-with-link {
+  position: relative;
+  width: clamp(120px, 28vw, 192px);
+  flex-shrink: 0;
+}
+
+.card-thumbnail-with-link .card-thumbnail-image {
+  width: 100%;
+}
+
+.card-thumbnail-open {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  background: rgba(15, 15, 15, 0.72);
+  color: #fff;
+  text-decoration: none;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.card-thumbnail-open:hover {
+  color: var(--accent);
+  background: rgba(15, 15, 15, 0.88);
+}
+
 .image-lightbox {
   position: fixed;
   inset: 0;
@@ -356,7 +388,8 @@ body {
     grid-template-columns: 1fr;
   }
 
-  .card-thumbnail-image {
+  .card-thumbnail-image,
+  .card-thumbnail-with-link {
     width: 100%;
     max-width: 100%;
   }
@@ -474,6 +507,51 @@ body {
 .resume-btn:hover {
   background: var(--accent);
   color: #fff;
+}
+
+.view-more-wrap {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 14px;
+}
+
+.view-more-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 2px;
+  border: none;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.28s ease;
+}
+
+.view-more-btn:hover {
+  transform: translateY(6px);
+}
+
+.view-more-btn--open .view-more-chevron {
+  transform: rotate(180deg);
+}
+
+.view-more-btn--open:hover {
+  transform: translateY(-6px);
+}
+
+.view-more-chevron {
+  font-size: 22px !important;
+  transition: transform 0.28s ease;
+}
+
+.view-more-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
 /* Project sort */
@@ -612,4 +690,11 @@ body {
   color: var(--accent);
   border-color: var(--accent-border);
   background-color: var(--bg-card-hover);
+}
+
+@media (max-width: 767px) {
+  .card-thumbnail-with-link {
+    width: 100%;
+    max-width: 100%;
+  }
 }
